@@ -1,0 +1,34 @@
+
+import { createContext, useContext, useState } from "react";
+
+const MediSlotAuthContext = createContext();
+
+export function MediSlotAuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [token, setToken] = useState(null);
+  const [role, setRole] = useState(null);
+
+  const login = (userData, authToken) => {
+    setUser(userData);
+    setToken(authToken);
+    setRole(userData.role);
+  };
+
+  const logout = () => {
+    setUser(null);
+    setToken(null);
+    setRole(null);
+  };
+
+  return (
+    <MediSlotAuthContext.Provider
+      value={{ user, token, role, login, logout }}
+    >
+      {children}
+    </MediSlotAuthContext.Provider>
+  );
+}
+
+export function useMediSlotAuth() {
+  return useContext(MediSlotAuthContext);
+}

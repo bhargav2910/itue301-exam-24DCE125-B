@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { useMediSlotAuth } from "../context/MediSlotAuthContext";
+import { useMediSlotAuth } from "../../context/MediSlotAuthContext";
 
 export default function NavBar() {
   const { token, role, logout } = useMediSlotAuth();
